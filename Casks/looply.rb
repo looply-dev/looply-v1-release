@@ -10,7 +10,7 @@ cask "looply" do
   # 应用自己更新；brew upgrade 默认跳过它。
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
   depends_on formula: "gh"
 
   app "Looply.app"
