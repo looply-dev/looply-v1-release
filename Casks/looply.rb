@@ -16,7 +16,14 @@ cask "looply" do
   app "Looply.app"
   binary "#{appdir}/Looply.app/Contents/Resources/bin/looply"
 
-  uninstall quit: "personal.looply.desktop"
+  # 先退出应用，再停止 looplyd：looplyd 不随应用退出，删除应用后它会一直运行。
+  # 用 sh 运行：应用已经被手动删除时，缺少的可执行文件不会让卸载失败。
+  uninstall quit:   "personal.looply.desktop",
+            script: {
+              executable:   "/bin/sh",
+              args:         ["-c", "'#{appdir}/Looply.app/Contents/Resources/bin/looply' daemon stop"],
+              must_succeed: false,
+            }
 
   # 审核、记忆和设置在 ~/.looply，zap 也不删除。
   zap trash: [
