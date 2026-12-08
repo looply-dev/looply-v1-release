@@ -16,12 +16,17 @@ cask "looply" do
   app "Looply.app"
   binary "#{appdir}/Looply.app/Contents/Resources/bin/looply"
 
-  # 先退出应用，再停止 looplyd：looplyd 不随应用退出，删除应用后它会一直运行。
+  # 先退出应用，再运行 looply uninstall：停止 looplyd（它不随应用退出），删除 Looply 的记忆钩子和 Skill；审核、记忆和设置留在 ~/.looply。
+  # 然后删除应用写的 ~/.local/bin/looply 脚本，只删第二行是 Looply 标记的文件。
+  # 最后删除 setup.json，它记着「第一次打开时已经装过 Skill 和钩子」：重新安装后，Looply 像第一次打开一样再装一次。
   # 用 sh 运行：应用已经被手动删除时，缺少的可执行文件不会让卸载失败。
   uninstall quit:   "personal.looply.desktop",
             script: {
               executable:   "/bin/sh",
-              args:         ["-c", "'#{appdir}/Looply.app/Contents/Resources/bin/looply' daemon stop"],
+              args:         ["-c", "'#{appdir}/Looply.app/Contents/Resources/bin/looply' uninstall; " \
+                                   "f=\"$HOME/.local/bin/looply\"; " \
+                                   "grep -qs '^# Looply command: Looply.app writes' \"$f\" && rm -f \"$f\"; " \
+                                   "rm -f \"$HOME/Library/Application Support/Looply/setup.json\""],
               must_succeed: false,
             }
 
