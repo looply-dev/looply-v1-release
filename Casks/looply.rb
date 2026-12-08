@@ -1,6 +1,6 @@
 cask "looply" do
-  version "0.1.8"
-  sha256 "0d6141898f45f9cc4ab50e05f5c6aa987b5fb0d1dcb4c4017766d4156ed27dba"
+  version "0.1.9"
+  sha256 "edcb091b5c5e2cc8d536d2513a407fe855850a8a8c2238315287a8757dc53e84"
 
   url "https://github.com/looply-dev/looply-v1-release/releases/download/v#{version}/Looply-#{version}-arm64.dmg"
   name "Looply"
